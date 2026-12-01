@@ -45,3 +45,6 @@ Rectangle :
 :::warning
 Si cette convention n'est pas respectée, le code ne fonctionnera pas.
 :::
+
+La [checklist avant chaque match](/cdr/paris/2026/transverse/checklist-coupe#avant-match), rédigée
+cette saison, est désormais dans la documentation transverse.

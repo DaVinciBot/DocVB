@@ -36,8 +36,8 @@ La documentation électronique du shield est dans
 
 ## Logiciel {/* #logiciel */}
 
-- On peut flasher la Teensy **depuis la Raspberry Pi**, sans rien débrancher (voir les tutos du
-  robot principal de la saison en cours).
+- On peut flasher la Teensy **depuis la Raspberry Pi**, sans rien débrancher : voir le
+  [tutoriel de la saison en cours](/cdr/paris/2026/robot-principal/tutos/flasher-teensy).
 - On lui envoie des commandes par la liaison série (port USB) depuis la Raspberry Pi, avec une
   bibliothèque de chaque côté : voir le [protocole Intercom](/cdr/paris/2024/info/intercom).
 

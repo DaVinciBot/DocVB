@@ -93,8 +93,14 @@ L'arborescence sous `static/img/` **reflète le chemin du document** qui utilise
 | ---------------------------------------------- | ------------------------------------------------ |
 | `docs/tutorials/info/unity.md`                 | `static/img/tutorials/info/unity/`               |
 | `docs/tutorials/prise-en-main-des-outils/*.md` | `static/img/tutorials/prise-en-main-des-outils/` |
-| `cdr/paris/pami/elek/*.md`                     | `static/img/cdr/paris/pami/elek/`                |
+| `cdr/paris/pami/elek/*.md` (saison 2025/2026)  | `static/img/cdr/paris/2026/pami/elek/`           |
+| `cdr-paris_versioned_docs/version-2024/elek/`  | `static/img/cdr/paris/2024/elek/`                |
 | `cdr/nantes/*.md`                              | `static/img/cdr/nantes/`                         |
+
+Pour la CDR Paris, les images sont rangées **par année de Coupe** puis par sous-projet ou pôle :
+`static/img/cdr/paris/<année>/<sous-projet>/...` (ex. `2026/pami/elek/`) ou
+`static/img/cdr/paris/<année>/<pôle>/...` (ex. `2024/meca/`). L'année est celle de la Coupe (saison 2025/2026 → `2026`),
+la même que le chemin de la version dans l'URL.
 
 La racine `static/img/` est réservée aux éléments d'identité du site (logo, favicon, image Open Graph) : ne rien y
 déposer d'autre.
@@ -113,11 +119,12 @@ _Légende affichée sous l'image._
 - Les fichiers téléchargeables (archives, PDF) suivent la même logique dans
   `static/files/`, référencés par `/files/...`.
 
-:::warning[Versions archivées]
-Les images d'une doc CDR versionnée ne sont **pas** recopiées par
-`pnpm run docusaurus docs:version:<plugin> <année>`. Après avoir créé une version, dupliquer à la main le dossier
-d'images vers `static/img/cdr/<équipe>-<année>/` et corriger les liens dans le dossier `*_versioned_docs`, sinon
-l'archive affichera les images de la saison en cours.
+:::tip[Versions archivées]
+Comme les images de la CDR Paris sont déjà rangées par année, l'archivage d'une saison avec
+`pnpm run docusaurus docs:version:cdr-paris <année>` ne demande **aucune copie d'image** : l'archive continue de pointer
+vers `static/img/cdr/paris/<année>/`. La saison suivante range ses nouvelles images dans un nouveau dossier d'année ; pour
+modifier une image d'une saison passée, en créer une nouvelle dans le dossier de l'année en cours plutôt que d'écraser
+l'ancienne. Une image réutilisée telle quelle d'une saison à l'autre garde son chemin d'origine.
 :::
 
 ## Exemples de code {/*#exemples-de-code*/}

@@ -15,6 +15,10 @@ electronique:
   label: Électronique
   permalink: /electronique
   description: Électronique, cartes et circuits imprimés.
+mecanique:
+  label: Mécanique
+  permalink: /mecanique
+  description: Conception mécanique, CAO, fabrication et actionneurs.
 sysadmin:
   label: Sysadmin
   permalink: /sysadmin
@@ -139,3 +143,17 @@ nantes:
   label: Nantes
   permalink: /nantes
   description: Équipe DaVinciBot Nantes (ESILV Nantes).
+
+# --- Sous-projets CDR Paris ---
+pami:
+  label: PAMI
+  permalink: /pami
+  description: Les petits robots autonomes (PAMIs) de l'équipe Paris.
+calcul-deporte:
+  label: Calcul déporté
+  permalink: /calcul-deporte
+  description: Vision par caméra zénithale et calcul déporté sur Jetson.
+robot-principal:
+  label: Robot principal
+  permalink: /robot-principal
+  description: Le robot principal de l'équipe Paris (Bot Ladyyy).

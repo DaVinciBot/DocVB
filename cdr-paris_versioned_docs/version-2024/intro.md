@@ -24,6 +24,7 @@ près. Pour la saison en cours, utilisez le sélecteur de version en haut à dro
 | [Électronique](./elek/index.md)            | Architecture électronique du robot, carte d'alimentation, shields Teensy et moteur, étage élec    |
 | [Mécanique](./meca/rapport-meca.md)        | Base roulante, actionneurs, étage élec, toit et prototype de structure du calcul déporté          |
 | [Informatique](./info/index.md)            | Organisation du dépôt, arène, lidar, Brain, websockets, Teensy, calcul déporté et stratégie       |
+| [PAMIs](./pami/index.md)                   | Premiers PAMIs (ESP32-C3) : objectifs, rapport, choix des composants et PCB                      |
 
 ## Le robot de 2024 en bref {/* #robot-2024 */}
 

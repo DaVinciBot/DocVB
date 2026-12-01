@@ -278,6 +278,47 @@ make all    # pour tout faire
 N'hésitez pas à consulter le fichier `makefile` pour découvrir toutes les cibles disponibles et personnaliser vos
 automatisations.
 
+## Accès au robot : Wi-Fi et SSH {/* #acces-robot */}
+
+### Se connecter au Wi-Fi du robot
+
+Une fois le robot allumé, attendez que le réseau Wi-Fi de la CDR apparaisse, puis connectez-vous.
+Si le réseau passe par le routeur de l'équipe, vérifiez qu'il est allumé.
+
+:::info[Identifiants]
+Pour le nom du réseau et les mots de passe (Wi-Fi, compte du robot), demandez au référent info ou
+consultez le gestionnaire de mots de passe de l'association. Ne les écrivez jamais dans la
+documentation ni dans le code.
+:::
+
+### Se connecter en SSH
+
+Une fois sur le réseau Wi-Fi :
+
+```bash
+ssh dvb@rob.local
+```
+
+### Ajouter sa clé SSH
+
+Pour ne plus avoir à taper le mot de passe (indispensable pour flasher les Teensy depuis son PC),
+ajoutez votre clé publique sur le robot. Il faut un client SSH installé sur l'ordinateur.
+
+1. Si le dossier `~/.ssh` contient déjà une paire de clés (`id_ed25519` et `id_ed25519.pub`, ou
+   `id_rsa` et `id_rsa.pub`), passez à l'étape suivante. Sinon, générez-en une :
+
+   ```bash
+   ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519
+   ```
+
+2. Copiez la clé publique sur le robot (sous Windows, dans PowerShell et non dans `cmd`) :
+
+   ```bash
+   cat ~/.ssh/id_ed25519.pub | ssh dvb@rob.local "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
+   ```
+
+   Si l'alias `rob.local` ne répond pas, utilisez l'adresse IP du robot sur le réseau local.
+
 ## Outils de formatage et lint {/* #outils-de-formatage-et-lint */}
 
 Pour garantir la qualité et la cohérence du code Python, plusieurs outils de formatage et d'analyse statique sont

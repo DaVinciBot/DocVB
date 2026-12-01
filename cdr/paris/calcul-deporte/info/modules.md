@@ -69,7 +69,7 @@ Vue d'ensemble des packages sous `jetson/src/`. Chaque module suit la même fich
 - Pourquoi il existe : canal de communication robuste et peu saturé à la Coupe (contrairement au WiFi).
 - Entrées : messages à envoyer (`queue_send`), octets reçus sur le port série.
 - Sorties : trames `cmd|arg|arg` émises sur `/dev/ttyTHS1` ; dispatch des messages entrants vers des handlers.
-- Modules ou composants avec lesquels il communique : `main.py` (handlers cmd 1/4, envoi cmd 2/3/5), `game` (cmd 3).
+- Modules ou composants avec lesquels il communique : `main.py` (handlers cmd 1/4, envoi cmd 2/3/5), `game` (cmd 3). Liste des messages : voir le [protocole LoRa](../../transverse/protocole-lora.md).
 - État actuel : fonctionnel. UART 115200 baud, threads `_send_loop` (file « dernier gagne », pacing selon le baudrate, passage en *unhealthy* après N erreurs TX) et `_recv_loop` (bufferisation + split sur les fins de ligne). Méthodes clés : `connect()`, `start()`, `queue_send()`, `register_handler()`, `stop()`.
 - Limites connues : faible débit, on ne peut envoyer que le minimum de données ; sensible à la config UART de la Jetson (voir Débug).
 - Points à améliorer : remplacer par une techno plus moderne et bidirectionnelle temps réel (voir Roadmap).

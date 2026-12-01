@@ -13,6 +13,8 @@ PCB KiCad fournissant un rail stable de 5 V, 5 A adapté au Raspberry Pi 5.
 
 ![Rendu 3D de la carte](/img/cdr/paris/2026/transverse/elek/pd-3d-f.png)
 
+![Rendu 3D de la carte, face arrière](/img/cdr/paris/2026/transverse/elek/pd-3d-b.png)
+
 ## Résumé {/* #résumé */}
 
 - Objectif: Alimentation fiable 5,1 V, 5 A avec faible ondulation et protections robustes.

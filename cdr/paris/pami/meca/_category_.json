@@ -1,0 +1,10 @@
+{
+  "key": "pami-meca",
+  "label": "Mécanique",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "description": "Structure mécanique des PAMIs.",
+    "slug": "/pami/meca"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "key": "calcul-deporte-elek",
+  "label": "Matériel",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Choix du matériel du calcul déporté : caméra, unité de calcul, liaison radio.",
+    "slug": "/calcul-deporte/elek"
+  }
+}

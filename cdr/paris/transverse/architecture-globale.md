@@ -80,4 +80,5 @@ Conséquence pratique : compiler un PAMI avec `ENABLE_LORA true` sans Jetson qui
 
 - [Setup de l'environnement de dev](./setup_dev.md) — les outils communs à tous les sous-projets.
 - [Power delivery](./elek/power-delivery.md) — la carte d'alimentation.
+- [Protocole LoRa](./protocole-lora.md) — les messages échangés entre les trois systèmes.
 - Les pages *Vue d'ensemble* de chaque sous-projet, pour l'architecture interne de chacun.

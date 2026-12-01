@@ -46,3 +46,6 @@ Résultat :
 ## Dimensions du PAMI {/* #dimensions */}
 
 ![Dimensions du PAMI 2026](/img/cdr/paris/2026/pami/meca/dimensions.png)
+
+Les retours de l'équipe méca sur les PAMIs (moteurs trop lourds, alimentation par batterie de
+perceuse) sont dans la page [Équipe méca](../../transverse/meca.md#conseils).

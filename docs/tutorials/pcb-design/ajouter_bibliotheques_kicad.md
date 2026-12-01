@@ -58,6 +58,38 @@ Scénario A — Bibliothèques de symboles `.kicad_sym`:
 5) Si le fichier est dans le dépôt, utilisez un chemin relatif via `${KIPRJMOD}/libs/Vendor_Connectors.kicad_sym`.
 6) `Appliquer` puis `OK`.
 
+:::note[Captures d'écran]
+Les captures ci-dessous ont été faites en novembre 2024 avec une version antérieure de KiCad : les
+libellés des menus peuvent légèrement différer en KiCad 9.0.
+:::
+
+Scénario A en images :
+
+1. `Préférences` > `Configurer les librairies de symboles` :
+
+   ![Menu Préférences, Configurer les librairies de symboles](/img/tutorials/pcb-design/ajouter-bibliotheques-kicad/symboles-01-menu.png)
+
+2. Onglet des librairies spécifiques au projet :
+
+   ![Onglet Librairies spécifiques au projet](/img/tutorials/pcb-design/ajouter-bibliotheques-kicad/symboles-02-onglet-projet.png)
+
+3. Icône dossier en bas à gauche :
+
+   ![Icône dossier pour ajouter une librairie existante](/img/tutorials/pcb-design/ajouter-bibliotheques-kicad/symboles-03-dossier.png)
+
+4. Sélection du fichier `.kicad_sym` :
+
+   ![Sélection du fichier .kicad_sym](/img/tutorials/pcb-design/ajouter-bibliotheques-kicad/symboles-04-fichier.png)
+
+5. Une nouvelle ligne apparaît dans la table :
+
+   ![Nouvelle librairie de symboles dans la table](/img/tutorials/pcb-design/ajouter-bibliotheques-kicad/symboles-05-ligne.png)
+
+6. Le symbole apparaît avec son nom complet au moment de l'ajouter au schéma. Si la librairie est bien
+   faite, l'empreinte est déjà associée au symbole.
+
+   ![Symbole de la librairie dans le sélecteur de symboles](/img/tutorials/pcb-design/ajouter-bibliotheques-kicad/symboles-06-selection.png)
+
 Scénario B — Bibliothèques d'empreintes `.pretty`:
 
 1) Ouvrir l'éditeur PCB (Pcbnew) > `Préférences` > `Gestionnaire de bibliothèques d'empreintes`.
@@ -65,6 +97,29 @@ Scénario B — Bibliothèques d'empreintes `.pretty`:
 3) `+` (Ajouter) > type `KiCad` et pointer vers le dossier se terminant par `.pretty`.
 4) Nommer la librairie (ex.: `MyBoards_Passives`), valider.
 5) Préférez un chemin relatif: `${KIPRJMOD}/libs/footprints/MyBoards_Passives.pretty`.
+
+Scénario B en images :
+
+1. `Préférences` > `Configurer les librairies d'empreintes` :
+
+   ![Menu Préférences, Configurer les librairies d'empreintes](/img/tutorials/pcb-design/ajouter-bibliotheques-kicad/empreintes-01-menu.png)
+
+2. Onglet des librairies spécifiques au projet :
+
+   ![Onglet Librairies spécifiques au projet pour les empreintes](/img/tutorials/pcb-design/ajouter-bibliotheques-kicad/empreintes-02-onglet-projet.png)
+
+3. Icône dossier en bas à gauche :
+
+   ![Icône dossier pour ajouter une librairie d'empreintes](/img/tutorials/pcb-design/ajouter-bibliotheques-kicad/empreintes-03-dossier.png)
+
+4. Sélection du dossier de la librairie :
+
+   ![Sélection d'un dossier de librairie d'empreintes KiCad](/img/tutorials/pcb-design/ajouter-bibliotheques-kicad/empreintes-04-dossier-kicad.png)
+
+5. Une nouvelle ligne apparaît. En passant du schéma aux empreintes, KiCad trouve alors seul la
+   correspondance.
+
+   ![Nouvelle librairie d'empreintes dans la table](/img/tutorials/pcb-design/ajouter-bibliotheques-kicad/empreintes-05-ligne.png)
 
 Organisation projet recommandée:
 

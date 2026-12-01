@@ -90,6 +90,10 @@ const config: Config = {
             label: "2024/2025",
             path: "2025",
           },
+          2024: {
+            label: "2023/2024",
+            path: "2024",
+          },
         },
       },
     ],

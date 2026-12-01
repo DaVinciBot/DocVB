@@ -29,9 +29,10 @@ et un fichier par module.
 - Noms de fichiers en `kebab-case`, sans accent.
 - Frontmatter complet : `title`, `description`, `sidebar_label`, `sidebar_position`, `tags`, et
   `additional_contributors` pour créditer les auteurs. Voir `docs/tutorials/_GUIDELINES.md`.
-- Ancres explicites sur les titres `##` : `## Mon titre {#mon-ancre}`. Elles gardent les liens
+- Ancres explicites sur les titres `##` : `## Mon titre {/* #mon-ancre */}`. Elles gardent les liens
   valides même si le titre est reformulé.
-- Images dans `static/img/cdr/paris/<sous-projet>/...`, référencées par `/img/cdr/paris/...`.
+- Images dans `static/img/cdr/paris/<année>/<sous-projet>/...` (année de la Coupe, ex. `2026`), référencées
+  par `/img/cdr/paris/<année>/...`. Voir `docs/tutorials/_GUIDELINES.md`.
 - Un tutoriel qui sera encore vrai l'an prochain avec du matériel différent va dans
   `docs/tutorials/`, pas ici.
 

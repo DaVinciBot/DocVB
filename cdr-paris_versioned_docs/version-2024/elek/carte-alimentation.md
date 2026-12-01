@@ -68,3 +68,6 @@ borniers qu'on connecte les buck converters.
 
 - Séparer la partie logique de la partie moteurs/servomoteurs.
 - Appliquer le bouton d'arrêt d'urgence uniquement à la partie moteurs/servomoteurs.
+
+La [carte d'alimentation de la saison suivante](/cdr/paris/2025/elek/carte-alimentation) reprend
+ces deux points.

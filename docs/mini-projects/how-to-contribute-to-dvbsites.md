@@ -76,11 +76,16 @@ lancer `auth` pour afficher les pages publiques).
 Les repos épinglent leurs versions et **refusent de s'installer si elles ne correspondent pas** (`engine-strict=true` et
 `package-manager-strict=true` dans le `.npmrc`) :
 
-- **Node** : version indiquée dans le fichier `.nvmrc` du repo (actuellement `24.11.0`).
+- **Node** : version indiquée dans le fichier `.nvmrc` du repo (actuellement `26.15.1`).
 - **pnpm** : version indiquée par le champ `packageManager` du `package.json` (actuellement `11.5.2`).
 
 Le plus simple est d'installer un gestionnaire de versions Node (`fnm` ou `nvm`), puis d'activer **Corepack**, qui
 télécharge automatiquement la bonne version de pnpm quand vous lancez une commande dans un repo.
+
+:::info[Node 26 n'inclut plus Corepack]
+Jusqu'à Node 24, Corepack était livré avec Node. Depuis Node 25, il ne l'est plus : il faut l'installer une fois par
+version de Node avec `npm install -g corepack`, avant `corepack enable pnpm`. Les commandes ci-dessous le font déjà.
+:::
 
 Les instructions ci-dessous utilisent **`fnm`** : il s'installe et s'utilise de la même façon sur les trois OS, et il
 bascule tout seul sur la version du `.nvmrc` quand vous entrez dans un repo.
@@ -91,7 +96,7 @@ Windows, il s'agit de
 [nvm-windows](https://github.com/coreybutler/nvm-windows), un projet distinct de
 [nvm](https://github.com/nvm-sh/nvm) : les commandes sont proches mais la bascule automatique au changement de dossier
 n'existe pas, il faut penser à faire `nvm use`
-à la main. Passez directement à l'étape `corepack enable pnpm`.
+à la main. Passez directement à l'étape `npm install -g corepack`.
 :::
 
 <Tabs groupId="os">
@@ -103,10 +108,11 @@ n'existe pas, il faut penser à faire `nvm use`
     winget install Schniz.fnm
 
     # Redémarrez le terminal, puis, depuis le dossier du repo :
-    fnm install 24.11.0
-    fnm use 24.11.0
+    fnm install 26.15.1
+    fnm use 26.15.1
 
-    # pnpm à la version épinglée par le repo
+    # pnpm à la version épinglée par le repo (Corepack n'est plus inclus dans Node 26)
+    npm install -g corepack
     corepack enable pnpm
     ```
 
@@ -130,9 +136,10 @@ n'existe pas, il faut penser à faire `nvm use`
     eval "$(fnm env --use-on-cd --shell zsh)"
 
     # Rechargez le shell, puis, depuis le dossier du repo :
-    fnm install 24.11.0
-    fnm use 24.11.0
+    fnm install 26.15.1
+    fnm use 26.15.1
 
+    npm install -g corepack
     corepack enable pnpm
     ```
 
@@ -145,9 +152,10 @@ n'existe pas, il faut penser à faire `nvm use`
     eval "$(fnm env --use-on-cd --shell bash)"
 
     # Rechargez le shell, puis, depuis le dossier du repo :
-    fnm install 24.11.0
-    fnm use 24.11.0
+    fnm install 26.15.1
+    fnm use 26.15.1
 
+    npm install -g corepack
     corepack enable pnpm
     ```
 
@@ -157,14 +165,14 @@ n'existe pas, il faut penser à faire `nvm use`
 Vérifiez :
 
 ```bash
-node --version   # v24.11.0
+node --version   # v26.15.1
 pnpm --version   # 11.5.2
 ```
 
 :::warning[Ne pas installer pnpm avec `npm i -g pnpm`]
 Vous vous retrouveriez avec une version figée qui finira par diverger du champ
 `packageManager`, et `pnpm install` refuserait de tourner. Corepack suit automatiquement la version demandée par chaque
-repo.
+repo. Seul Corepack s'installe avec `npm install -g`, pas pnpm.
 :::
 
 ## <KeyRound /> Générer un PAT `read:packages` {/*#générer-un-pat-readpackages*/}
@@ -348,6 +356,7 @@ Avant d'ouvrir une pull request, faites tourner `pnpm ci-workflow` : c'est exact
 | `404 Not Found` sur `@davincibot/...`                | Vous n'êtes pas membre de l'organisation, ou le scope `read:packages` manque.                                      |
 | La variable n'est pas vue sous Windows               | Terminal ouvert avant le `setx` : fermez-le et rouvrez-en un (VS Code compris).                                    |
 | `ERR_PNPM_UNSUPPORTED_ENGINE`                        | Mauvaise version de Node : `fnm use` dans le repo pour suivre le `.nvmrc`.                                         |
+| `corepack: command not found`                        | Corepack n'est plus livré avec Node 26 : `npm install -g corepack`, puis `corepack enable pnpm`.                   |
 | pnpm refuse de démarrer à cause de sa propre version | `corepack enable pnpm`, puis relancez la commande depuis le repo.                                                  |
 | Svelte se plaint de « two instances »                | Arrive avec `pnpm link` : ajoutez `resolve.dedupe: ['svelte']` dans la config Vite de l'app.                       |
 

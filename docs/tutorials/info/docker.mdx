@@ -101,7 +101,7 @@ Copiez le contenu suivant dans le fichier :
 
 ```dockerfile
 # Use official Node.js runtime as base image
-FROM node:18-alpine
+FROM node:26-alpine
 
 # Set working directory in container
 WORKDIR /usr/src/app
@@ -124,7 +124,7 @@ CMD ["node", "index.js"]
 
 ### 2.3 Explication du Dockerfile ligne par ligne {/* #explication-du-dockerfile-ligne-par-ligne */}
 
-- **FROM node:18-alpine** : On utilise une image Node.js légère basée sur Alpine Linux
+- **FROM node:26-alpine** : On utilise une image Node.js légère basée sur Alpine Linux
 - **WORKDIR /usr/src/app** : Définit le répertoire de travail dans le conteneur
 - **COPY app/package\*.json ./** : Copie les fichiers de dépendances npm
 - **RUN npm install** : Installe les dépendances Node.js

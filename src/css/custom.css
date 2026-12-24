@@ -696,6 +696,70 @@ hr {
   fill: var(--dvb-admon-fg);
 }
 
+/* Admonitions repliables (`:::tip-` repliée, `:::tip+` dépliée) : même rendu,
+   le titre devient un bouton avec un chevron à droite. Voir
+   src/theme/Admonition/Layout et src/plugins/collapsible-admonitions.ts. */
+.theme-admonition .dvb-admonition-toggle {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ifm-heading-color);
+  text-align: left;
+  cursor: pointer;
+}
+
+.theme-admonition .dvb-admonition-toggle:focus-visible {
+  outline: 2px solid var(--dvb-admon);
+  outline-offset: 2px;
+}
+
+.dvb-admonition-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.dvb-admonition-chevron {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  transition: transform 150ms ease-in-out;
+}
+
+.dvb-admonition-collapsible--collapsed .dvb-admonition-chevron {
+  transform: rotate(-90deg);
+}
+
+/* L'espace titre/contenu est dans le panneau pour être animé avec lui. */
+.dvb-admonition-panel-inner {
+  padding-top: 0.3rem;
+}
+
+/* Avant l'hydratation, le contenu replié par défaut est déjà masqué. */
+.dvb-admonition-collapsible--ssr-collapsed .dvb-admonition-collapse {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dvb-admonition-chevron {
+    transition: none;
+  }
+}
+
+/* À l'impression, tout est déplié. */
+@media print {
+  .dvb-admonition-collapsible .dvb-admonition-collapse {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .dvb-admonition-chevron {
+    display: none;
+  }
+}
+
 /* Footer */
 .footer {
   background-color: var(--dvb-ink);

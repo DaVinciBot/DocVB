@@ -2,7 +2,10 @@
   // This file is not used in compilation. It is here just for a nice editor experience.
   "extends": "@docusaurus/tsconfig",
   "compilerOptions": {
-    "baseUrl": ".",
+    // TypeScript 7 a retiré `baseUrl` : on annule celui hérité de @docusaurus/tsconfig
+    // et l'alias @site/* est résolu par rapport à ce fichier.
+    "baseUrl": null,
+    "paths": { "@site/*": ["./*"] },
     "jsx": "react-jsx",
     "esModuleInterop": true
   },

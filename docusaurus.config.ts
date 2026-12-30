@@ -278,6 +278,23 @@ const config: Config = {
               label: "davincibot.fr",
               href: "https://davincibot.fr",
             },
+          ],
+        },
+        {
+          title: "Légal",
+          items: [
+            {
+              label: "Conditions générales d'utilisation",
+              href: "https://davincibot.fr/legal/cgu",
+            },
+            {
+              label: "Mentions légales",
+              href: "https://davincibot.fr/legal/mentions-legales",
+            },
+            {
+              label: "Données personnelles",
+              href: "https://davincibot.fr/legal/donnees-personnelles",
+            },
             {
               label: "Licences et attributions",
               to: "/licences",

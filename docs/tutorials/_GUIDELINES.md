@@ -81,6 +81,26 @@ Utiliser les blocs d'avertissement Docusaurus selon le contexte :
 - `:::warning` — risque ou point d'attention.
 - `:::danger` — point critique.
 
+### Admonitions repliables {/*#admonitions-repliables*/}
+
+Pour un bloc long et facultatif (procédure, détail technique), ajouter `-` ou `+` juste après le type, comme les
+callouts d'Obsidian. Le rendu reste celui de l'admonition, avec un chevron à droite du titre :
+
+```md
+:::tip- Démonstration
+Repliée par défaut : un clic sur le titre la déplie.
+:::
+
+:::note+ Rappel
+Dépliée par défaut, mais repliable.
+:::
+```
+
+- Fonctionne pour tous les types, avec un titre après un espace (`:::tip- Titre`), entre crochets (`:::tip-[Titre]`)
+  ou sans titre (`:::tip-`).
+- Sans suffixe, l'admonition reste classique (non repliable).
+- Le contenu replié reste trouvé par la recherche et s'imprime déplié.
+
 ## Images {/*#images*/}
 
 Toutes les images du site sont centralisées dans `static/img/`. On ne place **jamais**

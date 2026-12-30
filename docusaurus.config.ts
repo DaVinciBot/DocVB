@@ -3,9 +3,16 @@ import type { Config } from "@docusaurus/types";
 import { themes as prismThemes } from "prism-react-renderer";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
+import {
+  preprocessCollapsibleAdmonitions,
+  remarkCollapsibleAdmonitions,
+} from "./src/plugins/collapsible-admonitions";
 import dvbTagsData from "./src/plugins/dvb-tags-data";
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
+
+// Plugins remark communs à toutes les instances de contenu.
+const remarkPlugins = [remarkMath, remarkCollapsibleAdmonitions];
 
 const config: Config = {
   title: "DaVinciBot",
@@ -53,6 +60,9 @@ const config: Config = {
   markdown: {
     mermaid: true,
     hooks: { onBrokenMarkdownLinks: "warn" },
+    // Admonitions repliables `:::tip-` / `:::tip+` (callouts d'Obsidian).
+    preprocessor: ({ fileContent }) =>
+      preprocessCollapsibleAdmonitions(fileContent),
   },
 
   // Even if you don't use internationalization, you can use this field to set
@@ -74,7 +84,7 @@ const config: Config = {
         editUrl: "https://github.com/davincibot/docvb/tree/main/",
         showLastUpdateTime: true,
         showLastUpdateAuthor: false,
-        remarkPlugins: [remarkMath],
+        remarkPlugins,
         rehypePlugins: [rehypeKatex],
         // Versionnage année par année : la doc de travail (cdr/paris)
         // correspond à la saison en cours, les saisons passées sont archivées
@@ -107,7 +117,7 @@ const config: Config = {
         editUrl: "https://github.com/davincibot/docvb/tree/main/",
         showLastUpdateTime: true,
         showLastUpdateAuthor: false,
-        remarkPlugins: [remarkMath],
+        remarkPlugins,
         rehypePlugins: [rehypeKatex],
         // Mêmes paramètres que CDR Paris ; les archives se créeront via
         // `pnpm run docusaurus docs:version:cdr-nantes <année>` en fin de saison.
@@ -164,10 +174,13 @@ const config: Config = {
           editUrl: "https://github.com/davincibot/docvb/tree/main/",
           showLastUpdateTime: true,
           showLastUpdateAuthor: false,
-          remarkPlugins: [remarkMath],
+          remarkPlugins,
           rehypePlugins: [rehypeKatex],
         },
         blog: false,
+        pages: {
+          remarkPlugins,
+        },
         theme: {
           customCss: "./src/css/custom.css",
         },
